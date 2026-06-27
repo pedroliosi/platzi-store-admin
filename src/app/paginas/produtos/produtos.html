@@ -1,0 +1,71 @@
+<section>
+  <div class="page-title">
+    <div>
+      <h1>Produtos</h1>
+      <p>Consulte, filtre e simule manutencoes nos registros da Platzi Fake Store API.</p>
+    </div>
+    <a class="btn" routerLink="/produtos/novo">Novo produto</a>
+  </div>
+
+  <form class="toolbar" [formGroup]="filtros" (ngSubmit)="pesquisar()">
+    <div class="field">
+      <label for="titulo">Titulo</label>
+      <input id="titulo" type="search" formControlName="titulo" placeholder="Digite o nome do produto">
+    </div>
+
+    <div class="field">
+      <label for="categoria">Categoria</label>
+      <select id="categoria" formControlName="categoriaId">
+        <option value="">Todas</option>
+        @for (categoria of categorias; track categoria.id) {
+          <option [value]="categoria.id">{{ categoria.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="precoMinimo">Preco min.</label>
+      <input id="precoMinimo" type="number" formControlName="precoMinimo" min="0">
+    </div>
+
+    <div class="field">
+      <label for="precoMaximo">Preco max.</label>
+      <input id="precoMaximo" type="number" formControlName="precoMaximo" min="0">
+    </div>
+
+    <button class="btn" type="submit">Pesquisar</button>
+    <button class="btn secondary" type="button" (click)="limparFiltros()">Limpar</button>
+  </form>
+
+  @if (mensagem) {
+    <p class="status">{{ mensagem }}</p>
+  }
+
+  @if (atualizandoApi) {
+    <p class="status">Atualizando produtos pela API...</p>
+  }
+
+  @if (carregando) {
+    <p class="status">Carregando produtos...</p>
+  } @else {
+    <div class="grid">
+      @for (produto of produtos; track produto.id) {
+        <article class="product-card">
+          <img [src]="produto.images[0]" [alt]="produto.title" (error)="usarImagemProdutoPadrao($event, produto, $index)">
+          <div class="product-body">
+            <span class="tag">{{ produto.category.name }}</span>
+            <h2>{{ produto.title }}</h2>
+            <p>{{ produto.description }}</p>
+            <strong>{{ produto.price | currency: 'BRL' }}</strong>
+          </div>
+          <div class="actions">
+            <a class="btn secondary" [routerLink]="['/produtos', produto.id, 'editar']">Editar</a>
+            <button class="btn danger" type="button" (click)="excluir(produto)">Excluir</button>
+          </div>
+        </article>
+      } @empty {
+        <p class="status">Nenhum produto encontrado.</p>
+      }
+    </div>
+  }
+</section>

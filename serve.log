@@ -1,0 +1,4 @@
+
+> platzi-store-admin@1.0.0 start
+> ng serve --host 127.0.0.1 --port 4200 --no-open
+

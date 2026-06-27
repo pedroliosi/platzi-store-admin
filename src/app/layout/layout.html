@@ -1,0 +1,37 @@
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/produtos">
+      <span class="brand-mark">P</span>
+      <span>
+        <strong>Platzi Store</strong>
+        <small>Gestao da API</small>
+      </span>
+    </a>
+
+    <nav class="menu">
+      <a routerLink="/produtos" routerLinkActive="active">Produtos</a>
+      <a routerLink="/categorias" routerLinkActive="active">Categorias</a>
+    </nav>
+
+    <div class="profile">
+      @if (autenticacaoService.usuarioAtual(); as usuario) {
+        <img [src]="usuario.avatar || avatarPadrao" [alt]="usuario.name" (error)="usarAvatarPadrao($event)">
+        <span>
+          <strong>{{ usuario.name }}</strong>
+          <small>{{ usuario.email }}</small>
+        </span>
+      } @else {
+        <img [src]="avatarPadrao" alt="Admin">
+        <span>
+          <strong>Admin</strong>
+          <small>admin@mail.com</small>
+        </span>
+      }
+      <button class="btn secondary" type="button" (click)="sair()">Sair</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

@@ -1,0 +1,50 @@
+<section>
+  <div class="page-title">
+    <div>
+      <h1>Categorias</h1>
+      <p>Organize os grupos de produtos e simule a manutencao dos registros.</p>
+    </div>
+    <a class="btn" routerLink="/categorias/nova">Nova categoria</a>
+  </div>
+
+  <form class="toolbar categories-toolbar" [formGroup]="filtros" (ngSubmit)="pesquisar()">
+    <div class="field">
+      <label for="nome">Nome</label>
+      <input id="nome" type="search" formControlName="nome" placeholder="Digite o nome da categoria">
+    </div>
+
+    <div class="field">
+      <label for="id">Codigo</label>
+      <input id="id" type="number" formControlName="id" min="1">
+    </div>
+
+    <button class="btn" type="submit">Pesquisar</button>
+    <button class="btn secondary" type="button" (click)="limparFiltros()">Limpar</button>
+  </form>
+
+  @if (mensagem) {
+    <p class="status">{{ mensagem }}</p>
+  }
+
+  @if (carregando) {
+    <p class="status">Carregando categorias...</p>
+  } @else {
+    <div class="grid">
+      @for (categoria of categoriasFiltradas; track categoria.id) {
+        <article class="category-card">
+          <img [src]="categoria.image" [alt]="categoria.name" (error)="usarImagemCategoriaPadrao($event, categoria, $index)">
+          <div>
+            <span>#{{ categoria.id }}</span>
+            <h2>{{ categoria.name }}</h2>
+          </div>
+          <div class="actions">
+            <a class="btn secondary" [routerLink]="['/categorias', categoria.id, 'editar']">Editar</a>
+            <button class="btn danger" type="button" (click)="excluir(categoria)">Excluir</button>
+          </div>
+        </article>
+      } @empty {
+        <p class="status">Nenhuma categoria encontrada.</p>
+      }
+    </div>
+  }
+</section>

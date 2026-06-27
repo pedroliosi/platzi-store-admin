@@ -1,0 +1,54 @@
+<section>
+  <div class="page-title">
+    <div>
+      <h1>{{ idProduto ? 'Editar produto' : 'Novo produto' }}</h1>
+      <p>Formulario de prototipagem com salvamento simulado e protecao de alteracoes.</p>
+    </div>
+    <a class="btn secondary" routerLink="/produtos">Voltar</a>
+  </div>
+
+  <form class="form-card" [formGroup]="formulario" (ngSubmit)="salvar()">
+    <div class="field">
+      <label for="titulo">Titulo</label>
+      <input id="titulo" type="text" formControlName="titulo">
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="preco">Preco</label>
+        <input id="preco" type="number" formControlName="preco" min="1">
+      </div>
+
+      <div class="field">
+        <label for="categoriaId">Categoria</label>
+        <select id="categoriaId" formControlName="categoriaId">
+          <option value="">Selecione</option>
+          @for (categoria of categorias; track categoria.id) {
+            <option [value]="categoria.id">{{ categoria.name }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="imagem">URL da imagem</label>
+      <input id="imagem" type="url" formControlName="imagem">
+    </div>
+
+    <div class="field">
+      <label for="descricao">Descricao</label>
+      <textarea id="descricao" formControlName="descricao" rows="6"></textarea>
+    </div>
+
+    @if (formulario.invalid && formulario.touched) {
+      <p class="error">Preencha os campos obrigatorios para continuar.</p>
+    }
+
+    <div class="form-actions">
+      <button class="btn" type="submit" [disabled]="salvando">
+        {{ salvando ? 'Salvando...' : 'Salvar simulacao' }}
+      </button>
+      <a class="btn ghost" routerLink="/produtos">Cancelar</a>
+    </div>
+  </form>
+</section>
